@@ -1,0 +1,22 @@
+{
+  "legal": {
+    "issues":[{"issue":"返还预付款争议","conclusion":"具体责任和裁判结果未知，须核对合同约定及证据。","factRefs":["fact-1"]}],
+    "claims":["甲要求返还预付款","乙表示已经采购材料"],
+    "citations": []
+  },
+  "director":{"direction":"通过双方沟通呈现合同争点","pacing":"争议起因、对话、保留开放结尾","style":"城市写实","adaptationBoundaries":["场景和对白为艺术化改编"]},
+  "characters":{"characters":[{"id":"c-jia","name":"甲","role":"委托方","appearance":"深色短发","costume":"墨绿色夹克"},{"id":"c-yi","name":"乙","role":"承接方","appearance":"中长黑发","costume":"灰蓝色衬衫"}]},
+  "plot":{"beats":[{"summary":"甲出示付款记录","factRefs":["fact-1"]},{"summary":"双方就费用处理交涉","fictional":true}]},
+  "writer":{
+    "title":"周五之后","language":"zh-CN","estimatedDurationMs":15000,
+    "characters":[{"id":"c-jia","name":"甲","role":"委托方","appearance":"深色短发","costume":"墨绿色夹克"},{"id":"c-yi","name":"乙","role":"承接方","appearance":"中长黑发","costume":"灰蓝色衬衫"}],
+    "scenes":[
+      {"id":"scene-1","location":"工作室","timeOfDay":"午后","action":"甲把付款凭证放在工作台上。","dialogue":[{"speakerId":"c-jia","text":"这笔预付款已经转给你了。"}],"factRefs":["fact-1"],"dramatizedElements":["工作室、工作台与对白为虚构"]},
+      {"id":"scene-2","location":"工作室","timeOfDay":"午后","action":"乙看向桌上的材料清单，两人商量下一步。","dialogue":[{"speakerId":"c-yi","text":"我们先核对约定和支出。"}],"dramatizedElements":["材料清单及对白为虚构"]},
+      {"id":"scene-3","location":"工作室门口","action":"甲收好付款凭证，双方约定另行沟通。","dialogue":[{"speakerId":"narrator","text":"接下来，要根据约定和证据处理。"}],"dramatizedElements":["开放结尾为虚构"]}],
+    "factMappings":[{"factId":"fact-1","portrayal":"以转账凭证表现付款约定"},{"factId":"fiction-1","portrayal":"双方对话为虚构改编","fictional":true}]
+  },
+  "convert":{"title":"导入剧本（模拟转换）","characters":[{"id":"c1","name":"甲","role":"当事人"}],
+    "scenes":[{"id":"s1","location":"室内","action":"甲核对书面材料。","dialogue":[{"speakerId":"c1","text":"我们核对一下材料。"}],"dramatizedElements":["此剧本来自固定测试样本"]}]},
+  "reviewer":{"summary":"模拟审查。事实映射供人工核对，法条与裁判未作独立核验。","issues":[{"severity":"note","description":"发布前核对改编与案例证据。","factRefs":["fact-1"],"suggestion":"保留虚构标签。"}]}
+}

@@ -1,0 +1,11 @@
+/node_modules/
+/dist/
+/release/
+/.qa/
+/.lawai/
+.env
+.env.*
+!.env.example
+*.log
+*.sqlite*
+*.key

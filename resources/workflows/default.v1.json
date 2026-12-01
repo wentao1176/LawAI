@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "legal-drama-default",
+  "version": 1,
+  "title": "法律短剧 · 双阶段",
+  "nodes": [
+    {"id":"parse","label":"案例解析","executor":"agent.case-parser","scope":"script","inputs":{"caseText":"$project.caseText"}},
+    {"id":"legal","label":"争点分析","executor":"agent.legal","scope":"script","dependsOn":["parse"],"inputs":{"facts":"$nodes.parse","settings":"$run.settings"}},
+    {"id":"director","label":"导演策划","executor":"agent.director","scope":"script","dependsOn":["parse","legal"],"inputs":{"facts":"$nodes.parse","legal":"$nodes.legal","settings":"$run.settings","policy":"$policy"}},
+    {"id":"characters","label":"人物设计","executor":"agent.characters","scope":"script","dependsOn":["parse","director"],"inputs":{"facts":"$nodes.parse","plan":"$nodes.director"}},
+    {"id":"plot","label":"剧情编排","executor":"agent.plot","scope":"script","dependsOn":["parse","legal","director"],"inputs":{"facts":"$nodes.parse","legal":"$nodes.legal","plan":"$nodes.director"}},
+    {"id":"write","label":"分场编剧","executor":"agent.writer","scope":"script","dependsOn":["parse","legal","characters","plot","director"],"inputs":{"facts":"$nodes.parse","legal":"$nodes.legal","characters":"$nodes.characters","plot":"$nodes.plot","plan":"$nodes.director","settings":"$run.settings","notes":"$run.revisionNotes"}},
+    {"id":"review","label":"法律与剧本审查","executor":"agent.reviewer","scope":"script","dependsOn":["parse","legal","write"],"inputs":{"facts":"$nodes.parse","legal":"$nodes.legal","draft":"$nodes.write"}},
+    {"id":"script-gate","label":"一级剧本审核","executor":"human.script","scope":"script","dependsOn":["review"],"inputs":{"draft":"$nodes.review"}},
+    {"id":"convert","label":"纯文本剧本转换","executor":"agent.convert","scope":"convert","inputs":{"text":"$project.freeTextScript","settings":"$run.settings"}},
+    {"id":"import-gate","label":"导入剧本审核","executor":"human.script","scope":"convert","dependsOn":["convert"],"inputs":{"draft":"$nodes.convert"}},
+    {"id":"storyboard","label":"分镜设计","executor":"agent.storyboard","scope":"video","dependsOn":["script-gate","import-gate"],"inputs":{"newScript":"$nodes.script-gate","convertedScript":"$nodes.import-gate","script":"$run.script","settings":"$run.settings","policy":"$policy"}},
+    {"id":"shot-gate","label":"分镜与费用确认","executor":"human.storyboard","scope":"video","condition":"storyboard_review","optional":true,"dependsOn":["storyboard"],"inputs":{"shots":"$nodes.storyboard.shots"}},
+    {"id":"references","label":"人物参考图","executor":"agent.visual","scope":"video","dependsOn":["storyboard","shot-gate"],"forEach":"$nodes.storyboard.characters","inputs":{"character":"$item","policy":"$policy"}},
+    {"id":"keyframe","label":"镜头首帧","executor":"agent.keyframe","scope":"video","dependsOn":["storyboard","shot-gate","references"],"forEach":"$nodes.storyboard.shots","inputs":{"shot":"$item","references":"$nodes.references","characters":"$nodes.storyboard.characters","policy":"$policy"}},
+    {"id":"video","label":"逐镜头生成视频","executor":"agent.video","scope":"video","dependsOn":["storyboard","keyframe"],"forEach":"$nodes.storyboard.shots","inputs":{"shot":"$item","frame":"$nodes.keyframe","characters":"$nodes.storyboard.characters"}},
+    {"id":"clip-check","label":"镜头技术检查","executor":"media.clip-check","scope":"video","dependsOn":["storyboard","video"],"forEach":"$nodes.storyboard.shots","inputs":{"shot":"$item","clip":"$nodes.video"}},
+    {"id":"audio","label":"字幕与音轨规划","executor":"agent.audio","scope":"video","dependsOn":["storyboard"],"inputs":{"shots":"$nodes.storyboard.shots","settings":"$run.settings"}},
+    {"id":"compose","label":"合成成片","executor":"media.compose","scope":"video","dependsOn":["clip-check","audio"],"inputs":{"clips":"$nodes.clip-check","audio":"$nodes.audio"}},
+    {"id":"final","label":"成片技术检查","executor":"media.final-check","scope":"video","dependsOn":["compose"],"inputs":{"composition":"$nodes.compose"}}
+  ]
+}

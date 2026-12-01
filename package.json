@@ -1,0 +1,61 @@
+{
+  "name": "legal-drama-studio",
+  "version": "0.2.0",
+  "description": "法律 AI 短剧制作工作台",
+  "author": "LegalDrama Studio",
+  "private": true,
+  "type": "module",
+  "main": "dist/main.cjs",
+  "packageManager": "pnpm@11.7.0",
+  "engines": { "node": ">=24.0.0" },
+  "scripts": {
+    "dev": "pnpm build && electron .",
+    "server": "tsx src/server/cli.ts serve",
+    "doctor": "tsx src/server/cli.ts doctor",
+    "demo": "tsx src/server/cli.ts demo",
+    "lint": "eslint src scripts tests",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "test:e2e": "pnpm build && tsx --test tests/e2e/*.test.ts",
+    "test:live": "tsx src/server/live.ts",
+    "api:spec": "tsx scripts/export-openapi.ts",
+    "build": "pnpm typecheck && node scripts/build.mjs",
+    "dist:win": "pnpm build && electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.4",
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.19.4",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "@types/yauzl": "2.10.3",
+    "@types/yazl": "2.4.5",
+    "@xyflow/react": "13.0.3",
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "eslint": "9.39.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.57.1",
+    "vite": "8.4.0",
+    "yauzl": "3.4.0",
+    "yazl": "3.3.1",
+    "zod": "4.6.7"
+  },
+  "build": {
+    "appId": "studio.legaldrama.desktop",
+    "productName": "LegalDrama Studio",
+    "directories": { "output": "release" },
+    "files": ["dist/**/*", "package.json"],
+    "extraResources": [{ "from": "resources", "to": "studio-resources" }],
+    "win": { "target": ["nsis", "portable"], "signAndEditExecutable": false },
+    "nsis": {
+      "artifactName": "LegalDrama-Studio-${version}-${arch}-Setup.${ext}",
+      "oneClick": false, "perMachine": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": false
+    },
+    "portable": { "artifactName": "LegalDrama-Studio-${version}-${arch}-Portable.${ext}" }
+  }
+}
